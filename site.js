@@ -285,19 +285,6 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
 })();
 
-/* Sobre mí: «Leer más» pliega la bio y el bloque docente (19 nov 2026) */
-(function () {
-  var b = document.getElementById('more-toggle'); if (!b) return;
-  var sec = document.getElementById('sobre-mi'), t = b.querySelector('.mt-t');
-  function set(open) {
-    b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    t.textContent = open ? 'Leer menos' : 'Leer más';
-    sec.classList.toggle('is-folded', !open);
-  }
-  return; // 20 nov 2026: Gema prefiere la bio desplegada siempre (el botón queda oculto)
-  b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
-})();
-
 /* Contacto: «Escribir por el chat» abre el chat flotante (19 nov 2026) */
 (function () {
   var b = document.getElementById('open-chat'), fab = document.querySelector('#chat .chat-fab');
