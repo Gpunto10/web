@@ -61,7 +61,7 @@ dict(
      "Resultado: un decálogo de experiencia por canal, con acciones que el propio empleado puede aplicar."]) + "@@WORKSHOP@@"),
 ),
 dict(
- slug="caso-web", tag="Ordenar una web por quien llega",
+ slug="caso-web", tag="Reordenar una web para quien la usa",
  card="Una web que deje de reflejar el organigrama",
  card_lede="Diagnóstico y co-creación para que toda la organización compartiera una misma visión de su web.",
  facts=[],
@@ -613,7 +613,7 @@ INDEX = f'''<!doctype html>
       <p>Cinco cosas que solo aparecieron al escuchar a las personas que usan y sostienen el servicio, y lo que cambiaron.</p>
     </div>
     <div class="findings">
-      <a class="finding reveal acc-sky" href="caso-web.html"><span class="fnum">01</span><div><span class="chip chip-sky">Ordenar una web por quien llega</span><h3>La web estaba ordenada como la organización, no como piensa quien llega a ella.</h3><p>Reordenamos los contenidos en tres bloques que cualquiera entiende.</p></div></a>
+      <a class="finding reveal acc-sky" href="caso-web.html"><span class="fnum">01</span><div><span class="chip chip-sky">Reordenar una web para quien la usa</span><h3>La web estaba ordenada como la organización, no como piensa quien llega a ella.</h3><p>Reordenamos los contenidos en tres bloques que cualquiera entiende.</p></div></a>
       <a class="finding reveal acc-lav" href="caso-ia.html"><span class="fnum">02</span><div><span class="chip chip-lav">Priorizar qué IA construir</span><h3>Para decidir qué IA construir, primero hay que ver en qué se va el tiempo.</h3><p>Las prioridades salieron de tareas reales del equipo, no de la tecnología disponible.</p></div></a>
       <a class="finding reveal acc-sky" href="caso-promesa.html"><span class="fnum">03</span><div><span class="chip chip-sky">Diagnóstico de conversión</span><h3>El problema no era la página, era la promesa.</h3><p>El nombre hacía esperar una cosa y la página ofrecía otra.</p></div></a>
       <a class="finding reveal acc-lav" href="caso-relacion.html"><span class="fnum">04</span><div><span class="chip chip-lav">Segmentación y propuesta de valor</span><h3>La confianza pesa más que el precio.</h3><p>Los clientes valoraban sentirse acompañados más que pagar menos. La relación pasó al centro de la estrategia.</p></div></a>
