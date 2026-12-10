@@ -276,10 +276,12 @@ CHAT_KEY = "846b664b-7e4f-4e66-84b3-b6f36242411f"
 CHAT = ('<div class="chat" id="chat" data-key="' + CHAT_KEY + '" data-mail="gd.glez@gmail.com">'
   '<button class="chat-fab" type="button" aria-label="Hablemos: abrir el chat" aria-expanded="false" aria-controls="chat-panel"><img src="' + v(PHOTO) + '" alt=""><span>Hablemos</span></button>'
   '<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Escríbeme" hidden>'
-  '<header class="chat-head"><img src="' + v(PHOTO) + '" alt=""><div><b>Gema Díez</b><span>Te respondo por email</span></div>'
+  '<header class="chat-head"><img src="' + v(PHOTO) + '" alt=""><div><b>Gema Díez</b><span>Respuestas automáticas</span></div>'
   '<button class="chat-x" type="button" aria-label="Cerrar chat">✕</button></header>'
-  '<div class="chat-log" aria-live="polite"><p class="bub them">¡Hola! Soy Gema 👋</p><p class="bub them">Cuéntame tu proyecto, tu reto o tu duda y te contesto por email.</p></div>'
-  '<form class="chat-form" novalidate><p class="chat-req" aria-hidden="true"><span class="req">*</span> obligatorio</p>'
+  '<div class="chat-log" aria-live="polite"><p class="bub them">¡Hola! Soy Gema 👋</p><p class="bub them">Pregúntame por mi trabajo y te respondo con lo que cuento en esta web. Si algo no está aquí, te paso a mi email para que te conteste yo.</p></div>'
+  '<div class="chat-sug" aria-label="Preguntas sugeridas"></div>'
+  '<form class="chat-ask"><label class="chat-sr" for="chat-q">Tu pregunta</label><input id="chat-q" name="q" placeholder="Pregunta por mi trabajo…" autocomplete="off" maxlength="300"><button class="chat-go" type="submit" aria-label="Preguntar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>'
+  '<form class="chat-form" novalidate hidden><div class="chat-formhead"><b>Escribe a Gema</b><button class="chat-back" type="button">Seguir preguntando</button></div><p class="chat-req" aria-hidden="true"><span class="req">*</span> obligatorio</p>'
   '<label class="chat-l" for="chat-msg">Mensaje <span class="req" aria-hidden="true">*</span></label><textarea id="chat-msg" name="message" rows="3" placeholder="Escribe tu mensaje…" required aria-describedby="chat-err"></textarea>'
   '<div class="chat-row"><div><label class="chat-l" for="chat-name">Nombre <span class="req" aria-hidden="true">*</span></label><input id="chat-name" name="name" placeholder="Tu nombre" autocomplete="name" required aria-describedby="chat-err"></div><div><label class="chat-l" for="chat-mail">Email <span class="req" aria-hidden="true">*</span></label><input id="chat-mail" name="email" type="email" placeholder="Tu email" autocomplete="email" required aria-describedby="chat-err"></div></div>'
   '<input type="checkbox" name="botcheck" class="chat-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
@@ -287,7 +289,7 @@ CHAT = ('<div class="chat" id="chat" data-key="' + CHAT_KEY + '" data-mail="gd.g
   '<button class="btn btn-primary chat-send" type="submit">Enviar</button></form>'
   '</section></div>')
 
-FOOT = '<footer class="band foot"><div class="inner"><span>© 2026 Gema Díez · Madrid</span><span>Researcher y Service Design Strategist</span></div>\n<a class="totop" id="totop" href="#" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></footer>\n' + CHAT + '\n<script src="' + v('site.js') + '" defer></script>'
+FOOT = '<footer class="band foot"><div class="inner"><span>© 2026 Gema Díez · Madrid</span><span>Researcher y Service Design Strategist</span></div>\n<a class="totop" id="totop" href="#" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></footer>\n' + CHAT + '\n<script src="' + v('chat-respuestas.js') + '" defer></script>\n<script src="' + v('site.js') + '" defer></script>'
 
 ICONS = {
  "sistema": '<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M24 8 A16 16 0 0 0 24 40" stroke="#161616"/><path d="M26 8 A16 16 0 0 1 26 40" stroke="#A99BE8" stroke-width="2"/></svg>',
@@ -673,8 +675,8 @@ INDEX = f'''<!doctype html>
     </div>
     <div class="door door-chat">
       <span class="label">Para algo rápido</span>
-      <h3>Escríbeme por el chat {WINK.replace('role="img" aria-label="guiño"', 'aria-hidden="true" focusable="false"')}</h3>
-      <p>Lo que escribas llega directamente a mi email.</p>
+      <h3>Pregunta por el chat {WINK.replace('role="img" aria-label="guiño"', 'aria-hidden="true" focusable="false"')}</h3>
+      <p>Responde al momento sobre mi trabajo. Si no sabe algo, te pasa a mi email.</p>
       <div class="ctas"><button class="btn btn-secondary" id="open-chat" type="button">Abrir el chat</button></div>
 </div>
   </div>
