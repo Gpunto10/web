@@ -719,7 +719,7 @@ IA_PAGE = f'''<!doctype html>
 
 # 10 dic 2026: casos con estilo editorial (opción C «Portada», ref. primaverasound.com). Sin dibujos a mano en los casos.
 # Palabra gigante de portada y frase grande en negro: salen de las notas y de «Lo que decidí» de cada caso (nada inventado).
-COVER = {"caso-relacion": "la relación", "caso-web": "tres bloques", "caso-ia": "sus tareas",
+COVER = {"caso-relacion": "la relación", "caso-web": "el organigrama", "caso-ia": "la prioridad",
  "caso-app": "la actitud", "caso-promesa": "la promesa", "caso-producto": "la pregunta"}
 PULL = {"caso-relacion": ("Segmentar por la relación.", "No por el tamaño."),
  "caso-web": ("Antes del menú,", "una misma definición de éxito."),
@@ -758,6 +758,7 @@ def case_page_ed(i, c):
     for k, (t, bd) in enumerate(steps):
         body += ed_step(k + 1, t, bd, STEP_KIND[t]) + (pull if t == "Lo que decidí" else "")
     giant = "<br>".join(COVER[c["slug"]].split())
+    longest = max(len(w) for w in COVER[c["slug"]].split())  # palabras largas: letra algo menor para que quepan
     owner = c.get("owner", "Proyecto realizado como Senior Researcher y Service Designer en Sngular. El trabajo y sus entregables son propiedad de Sngular.")
     return f"""<!doctype html>
 <html lang="es">
@@ -776,7 +777,7 @@ def case_page_ed(i, c):
 <main id="contenido" class="ed">
 <section class="ed-cover"><div class="ed-in">
   <div class="ed-k"><span>{c['tag']}</span><span>{YEARS[c['slug']]}</span></div>
-  <p class="ed-giant" aria-hidden="true">{giant}</p>
+  <p class="ed-giant" aria-hidden="true" style="--gl:{longest}">{giant}</p>
   <div class="ed-bot"><h1>{c['h1']}</h1><p class="ed-lede">{c['lede']}</p></div>
 </div></section>
 <section class="ed-meta"><div class="ed-in">

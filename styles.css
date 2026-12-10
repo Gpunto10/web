@@ -1618,7 +1618,7 @@ figure.eval.is-paused *,figure.eval.is-paused *::before,figure.eval.is-paused *:
 .ed-cover{background:#2234C4;color:#F5EFE4;overflow:hidden}
 .ed-cover .ed-in{min-height:min(88vh,860px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-block:32px 44px}
 .ed-k{display:flex;justify-content:space-between;gap:16px;font:500 13px/1.4 var(--mono);color:#D5DAFF}
-.ed-giant{font-size:clamp(76px,19vw,250px);font-weight:800;letter-spacing:-.065em;line-height:.8;margin:0 0 0 -.04em;color:#F5EFE4}
+.ed-giant{font-size:clamp(56px,min(19vw,calc(150vw / var(--gl,8))),250px);font-weight:800;letter-spacing:-.065em;line-height:.8;margin:0 0 0 -.04em;color:#F5EFE4}
 .ed-bot{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
 .ed-cover h1{font-size:clamp(30px,3.6vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.02;max-width:20ch;color:#F5EFE4}
 .ed-lede{font-size:18px;line-height:1.45;color:#E6E9FF}
