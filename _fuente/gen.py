@@ -716,9 +716,88 @@ IA_PAGE = f'''<!doctype html>
 </body>
 </html>
 '''
+
+# 10 dic 2026: casos con estilo editorial (opción C «Portada», ref. primaverasound.com). Sin dibujos a mano en los casos.
+# Palabra gigante de portada y frase grande en negro: salen de las notas y de «Lo que decidí» de cada caso (nada inventado).
+COVER = {"caso-relacion": "la relación", "caso-web": "el organigrama", "caso-ia": "la prioridad",
+ "caso-app": "la actitud", "caso-promesa": "la promesa", "caso-producto": "la pregunta"}
+PULL = {"caso-relacion": ("Segmentar por la relación.", "No por el tamaño."),
+ "caso-web": ("Antes del menú,", "una misma definición de éxito."),
+ "caso-ia": ("Empezar por sus tareas reales.", "No por la tecnología."),
+ "caso-app": ("Perfilar por actitud.", "No por situación."),
+ "caso-promesa": ("Primero cambiar los anuncios.", "Después la página."),
+ "caso-producto": ("No era un problema de canal.", "Era de marca.")}
+
+def ed_step(n, title, body, kind):
+    return (f'<section class="ed-st" id="{kind}"><div class="ed-in ed-grid">\n'
+            f'  <h2><small>{n:02d}</small>{title}</h2>\n'
+            f'  <div class="ed-body ed-{kind}">{body}</div>\n</div></section>')
+
+def case_page_ed(i, c):
+    nxt = CASES[(i + 1) % len(CASES)]
+    sheet = "".join(f'<div><dt>{k.lower()}</dt><dd>{v}</dd></div>' for k, v in c["sheet"][:1] + [("Año", YEARS[c["slug"]])] + c["sheet"][1:])
+    trad = c["traduccion"]
+    if c["extra"]:
+        lab, h, body = c["extra"]; body = body.replace("@@WORKSHOP@@", workshop_demo())
+        trad += f'<div class="ed-extra"><span class="ed-lab">{lab}</span><h3>{h}</h3>{body}</div>'
+    demo = c["entregables"].replace("@@EVAL@@", eval_demo()).replace("@@FARMA@@", farma_demo()).replace("@@ONG@@", ong_demo())
+    demo = demo[demo.index("<figure"):] if "<figure" in demo else ""
+    trad += f'<p class="ed-deliv">entregables: {c["deliv"]}</p>' + demo
+    steps = [("El reto", c["reto"]), ("Lo que decidí", c["decidi"]), ("Enfoque", c["enfoque"]), ("Hallazgos clave", c["hallazgos"]), ("En qué se tradujo", trad)]
+    toc = ('<nav class="ed-toc" aria-label="En este caso"><span>en este caso</span><ol>'
+           + ('<li><a href="#impacto">Impacto</a></li>' if c["slug"] in IMPACT else '') + "".join(f'<li><a href="#{STEP_KIND[t]}">{t}</a></li>' for t, _ in steps) + '</ol></nav>')
+    a, b = PULL[c["slug"]]
+    pull = f'<section class="ed-pull" aria-label="La decisión en una frase"><p>{a} <span>{b}</span></p></section>'
+    body = ""
+    if c["slug"] in IMPACT:
+        head, items = IMPACT[c["slug"]]
+        rows = "".join(f'<li><span>{k+1:02d}</span><div><b>{t}</b><p>{d}</p></div></li>' for k, (t, d) in enumerate(items))
+        body += ('<section class="ed-st" id="impacto"><div class="ed-in ed-grid">\n'
+                 '  <h2><small>impacto</small>Lo que cambió</h2>\n'
+                 f'  <div class="ed-body"><p class="key">{head}</p><ol class="ed-imp">{rows}</ol></div>\n</div></section>')
+    for k, (t, bd) in enumerate(steps):
+        body += ed_step(k + 1, t, bd, STEP_KIND[t]) + (pull if t == "Lo que decidí" else "")
+    giant = "<br>".join(COVER[c["slug"]].split())
+    longest = max(len(w) for w in COVER[c["slug"]].split())  # palabras largas: letra algo menor para que quepan
+    owner = c.get("owner", "Proyecto realizado como Senior Researcher y Service Designer en Sngular. El trabajo y sus entregables son propiedad de Sngular.")
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(c['card'])} · Gema Díez</title>
+<meta name="description" content="{html.escape(c['lede'])}">
+{FONTS}
+<script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="ed-page">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+{nav('index.html')}
+<main id="contenido" class="ed">
+<section class="ed-cover"><div class="ed-in">
+  <div class="ed-k"><span>{c['tag']}</span><span>{YEARS[c['slug']]}</span></div>
+  <p class="ed-giant" aria-hidden="true" style="--gl:{longest}">{giant}</p>
+  <div class="ed-bot"><h1>{c['h1']}</h1><p class="ed-lede">{c['lede']}</p></div>
+</div></section>
+<section class="ed-meta"><div class="ed-in">
+  <dl>{sheet}</dl>
+  {toc}
+  <p class="ed-own">{owner}</p>
+</div></section>
+{body}
+<section class="ed-next"><div class="ed-in">
+  <a class="ed-next-t" href="{nxt['slug']}.html"><span>siguiente caso</span><b>{nxt['card']}</b></a>
+  <a class="btn btn-primary" href="{nxt['slug']}.html">Siguiente →</a>
+</div></section>
+</main>
+{FOOT}
+</body>
+</html>
+"""
 open(os.path.join(OUT, "ia.html"), "w").write(IA_PAGE.replace('<a href="ia.html">Con IA</a>', '<a href="ia.html" class="active" aria-current="page">Con IA</a>'))
 for i, c in enumerate(CASES):
-    open(os.path.join(OUT, c["slug"] + ".html"), "w").write(case_page(i, c).replace('<a href="casos.html">Casos</a>', '<a href="casos.html" class="active">Casos</a>'))
+    open(os.path.join(OUT, c["slug"] + ".html"), "w").write(case_page_ed(i, c).replace('<a href="casos.html">Casos</a>', '<a href="casos.html" class="active">Casos</a>'))
 print("ok")
 
 # Página «Sobre mí» (19 nov 2026): la sección de la home + bloque personal «Fuera del trabajo»
