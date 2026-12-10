@@ -1820,3 +1820,21 @@ body::before{background:var(--ink)}
 .mnav li{border-color:#333!important}.mnav{background:var(--ink)}
 .mentor-score b{font-family:var(--disp);font-weight:800;letter-spacing:0}
 .more-toggle[hidden]{display:none!important}
+
+/* Pictogramas de línea sobre negro (opción B, 10 dic 2026): Casos, lab y Resultados de Con IA */
+.pict-t{display:block;background:var(--ink);border-radius:8px;overflow:hidden;aspect-ratio:17/12}
+.pict-t .pict{display:block;width:100%;height:100%}
+.pict *{stroke:#F2EEE6;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pict .f{fill:var(--cob-l);stroke:var(--cob-l)}
+.crow-img.pict-t{width:170px;height:120px}
+.crow:hover .crow-img.pict-t{transform:none}
+.res-img.pict-t{background:var(--ink)!important;border:0!important}
+.lab-b{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.lab-b li{display:grid;align-content:start;gap:4px}
+.lb-n{font:800 22px/1 var(--disp);color:var(--cob);margin-top:12px}
+.lab-b b{font-size:18px;font-weight:600}
+.lb-w{font-size:15px}.lb-w small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.lb-ai{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+@media (max-width:900px){.lab-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.lab-b{grid-template-columns:1fr}.lab-b li{grid-template-columns:120px 1fr;column-gap:16px}.lab-b li .pict-t{grid-row:span 4}.lb-n{margin-top:0}.crow-img.pict-t{width:120px;height:85px}}
+@media (max-width:720px){.res-img.pict-t{max-width:200px;height:auto}}

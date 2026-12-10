@@ -315,11 +315,15 @@ LINES = ["ln-top", "ln-left", "ln-right", "ln-bottom", "ln-top-r"]  # posición 
 
 YEARS = {"caso-relacion": "2024–25", "caso-web": "2026", "caso-ia": "2026", "caso-app": "2025", "caso-promesa": "2026", "caso-producto": "2022–24"}
 
+# 10 dic 2026: pictogramas de línea clara sobre negro (opción B) en Casos, lab y Resultados
+import json as _json
+PICT = _json.load(open(os.path.join(D, "pictogramas.json"), encoding="utf-8"))
+
 def row(c, k=0):
     """Fila de la lista de casos de la home (sustituye a las tarjetas, 18 nov 2026)."""
     meta = f"{c['tag']}, {YEARS[c['slug']]}"  # 20 nov 2026: sin cifras en el listado (siguen dentro de cada caso)
     return f'''<a class="crow reveal" style="--d:{k*80}ms" href="{c['slug']}.html">
-  <span class="crow-img"><img src="{v('img/' + c['slug'] + '.jpg')}" alt="" width="800" height="800" loading="lazy"><img class="duo" src="{v('img/' + c['slug'] + '.jpg')}" alt="" width="800" height="800" loading="lazy"></span>
+  <span class="crow-img pict-t">{PICT[c['slug']]}</span>
   <span class="crow-num" aria-hidden="true">{k+1:02d}</span>
   <span class="crow-text"><span class="crow-title">{c['card']}</span><span class="crow-meta">{meta}</span><span class="crow-lede">{c['card_lede']}</span><span class="owner">Proyecto de Sngular</span></span>
   <span class="crow-go" aria-hidden="true">→</span>
