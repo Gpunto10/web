@@ -1582,3 +1582,6 @@ figure.eval.is-paused *,figure.eval.is-paused *::before,figure.eval.is-paused *:
 .lab-cover .ia-ill,.res-img .ia-ill{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .lab-cover-wrap:hover .lab-cover .ia-ill,.res-row:hover .res-img .ia-ill{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.ia-ill{transition:none!important}}
+/* 1 dic 2026: segunda prueba en el hero, nota docente con el número a mano */
+.proof.proof-2{border-top:0;padding-top:0;margin-top:0}
+.proof-2 .hand-num{font-family:var(--hand);font-weight:600;font-size:1.6em;line-height:.6;letter-spacing:0;color:var(--acc);display:inline-block;transform:rotate(-4deg);margin-right:.15em}
