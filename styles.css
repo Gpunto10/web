@@ -1819,3 +1819,4 @@ body::before{background:var(--ink)}
 .nav .mnav a.active{color:var(--cob-l)!important}
 .mnav li{border-color:#333!important}.mnav{background:var(--ink)}
 .mentor-score b{font-family:var(--disp);font-weight:800;letter-spacing:0}
+.more-toggle[hidden]{display:none!important}
