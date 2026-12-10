@@ -5,7 +5,7 @@ Web personal (portfolio) publicada con GitHub Pages.
 - El contenido y la estructura viven en `_fuente/gen.py` (la foto, en `_fuente/photo.txt`).
 - Para cambiar algo: editar `_fuente/gen.py` y ejecutar `python3 _fuente/gen.py`. Genera `index.html`, las páginas de caso y `foto.jpg` en la raíz.
 - Imágenes de los casos: originales en `_fuente/imagenes/`; `python3 _fuente/imagenes.py` las recorta en `img/`.
-- Los estilos están en `styles.css` (sistema "Luz de cumbre", v0.5).
+- Los estilos están en `styles.css`. Desde el 10 dic 2026 manda el bloque final «Estilo C, El cruce» (Big Shoulders Display + Schibsted Grotesk, negro y cobalto).
 - Cada cambio que llega a la rama `main` se publica solo en uno o dos minutos.
 
 ## Versiones guardadas
@@ -15,6 +15,7 @@ Web personal (portfolio) publicada con GitHub Pages.
 - `anterior/v-2026-11-19-antes-asterisco/`: la web antes del asterisco en los campos obligatorios del chat (19 nov 2026).
 - `anterior/v-2026-11-19-antes-indice/`: la web antes del índice de los casos, del «Saltar al contenido» de ia.html y de los botones flotantes que se apartan en móvil (19 nov 2026).
 - `anterior/v-2026-12-10-antes-chat-respuestas/`: la web antes de que el chat respondiera preguntas sobre el trabajo de Gema (10 dic 2026).
+- `anterior/v-2026-12-10-antes-estilo-cruce/`: la web antes del estilo C «El cruce» (Geist, subrayador y hero con bloque cobalto), 10 dic 2026.
 - `anterior/v-2026-12-10-chat-primera-version/`: primera versión del chat que responde, antes de las sugerencias para seguir preguntando y las respuestas personales (10 dic 2026).
 
 ## Chat que responde

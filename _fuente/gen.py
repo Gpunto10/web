@@ -75,12 +75,12 @@ dict(
  decidi=ul([
    "Ante un menú ordenado por departamentos, propuse reorganizar la web en tres bloques que cualquiera entiende: quiénes, qué y cómo.",
    "Sin criterios comunes, cada área defendía su espacio. Antes de hablar del menú, diseñé un workshop para que todas acordaran una misma definición de éxito."]),
- enfoque="<h3>Fase 1 · Entender</h3>" + ul([
+ enfoque="<h3>Fase 1. Entender</h3>" + ul([
    "Entrevistas con todas las áreas.",
    "Auditoría con las 10 heurísticas de Nielsen.",
    "Benchmark con organizaciones parecidas.",
    "Diagnóstico emocional y de storytelling."]) +
-   "<h3>Fase 2 · Co-crear</h3>" + ul([
+   "<h3>Fase 2. Co-crear</h3>" + ul([
    "Workshop con las áreas para construir arquetipos y journey.",
    "Dos territorios de conquista: lo racional y lo emocional.",
    "Nueva arquitectura del menú, validada con las áreas y testada después con card sorting."]),
@@ -243,7 +243,7 @@ dict(
 ),
 ]
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@500&display=swap"><link rel="stylesheet" href="' + v("styles.css") + '"><script>if(\'IntersectionObserver\' in window&&!matchMedia(\'(prefers-reduced-motion: reduce)\').matches)document.documentElement.classList.add(\'anim\')</script>'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Caveat:wght@500;600&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="' + v("styles.css") + '"><script>if(\'IntersectionObserver\' in window&&!matchMedia(\'(prefers-reduced-motion: reduce)\').matches)document.documentElement.classList.add(\'anim\')</script>'
 
 # Línea ondulada de las cabeceras de caso (trazo con degradado amanecer, nunca relleno)
 WAVE = '''<svg class="wave" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="amanecer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#78BAE6"/><stop offset="1" stop-color="#A99BE8"/></linearGradient></defs><path d="M-20 40 C 400 6, 700 10, 900 130 S 1200 540, 1460 470" fill="none" stroke="url(#amanecer)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'''
@@ -289,7 +289,7 @@ CHAT = ('<div class="chat" id="chat" data-key="' + CHAT_KEY + '" data-mail="gd.g
   '<button class="btn btn-primary chat-send" type="submit">Enviar</button></form>'
   '</section></div>')
 
-FOOT = '<footer class="band foot"><div class="inner"><span>© 2026 Gema Díez · Madrid</span><span>Researcher y Service Design Strategist</span></div>\n<a class="totop" id="totop" href="#" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></footer>\n' + CHAT + '\n<script src="' + v('chat-respuestas.js') + '" defer></script>\n<script src="' + v('site.js') + '" defer></script>'
+FOOT = '<footer class="band foot"><div class="inner"><span>© 2026 Gema Díez, Madrid</span><span>Researcher y Service Design Strategist</span></div>\n<a class="totop" id="totop" href="#" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></footer>\n' + CHAT + '\n<script src="' + v('chat-respuestas.js') + '" defer></script>\n<script src="' + v('site.js') + '" defer></script>'
 
 ICONS = {
  "sistema": '<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M24 8 A16 16 0 0 0 24 40" stroke="#161616"/><path d="M26 8 A16 16 0 0 1 26 40" stroke="#A99BE8" stroke-width="2"/></svg>',
@@ -317,7 +317,7 @@ YEARS = {"caso-relacion": "2024–25", "caso-web": "2026", "caso-ia": "2026", "c
 
 def row(c, k=0):
     """Fila de la lista de casos de la home (sustituye a las tarjetas, 18 nov 2026)."""
-    meta = f"{c['tag']} · {YEARS[c['slug']]}"  # 20 nov 2026: sin cifras en el listado (siguen dentro de cada caso)
+    meta = f"{c['tag']}, {YEARS[c['slug']]}"  # 20 nov 2026: sin cifras en el listado (siguen dentro de cada caso)
     return f'''<a class="crow reveal" style="--d:{k*80}ms" href="{c['slug']}.html">
   <span class="crow-img"><img src="{v('img/' + c['slug'] + '.jpg')}" alt="" width="800" height="800" loading="lazy"><img class="duo" src="{v('img/' + c['slug'] + '.jpg')}" alt="" width="800" height="800" loading="lazy"></span>
   <span class="crow-num" aria-hidden="true">{k+1:02d}</span>
@@ -352,7 +352,7 @@ def eval_demo():
         else:
             body = '<i class="sk w80"></i><i class="sk w60"></i><span class="ph-field"></span><span class="ph-field"></span><span class="ph-field"></span>'
         screens.append(f'<div class="ph-screen e{i}"><span class="ph-bar"></span><b class="ph-title">{title}</b>{body}<span class="ph-btn">Continuar</span><span class="ph-hot {hot}"></span></div>')
-        notes.append(f'<div class="ev-note e{i}"><span class="ev-k">Pantalla {i} · {sec}</span><span class="ev-tag">{kind}</span><p>{text}</p><i class="sk w90"></i><i class="sk w60"></i></div>')
+        notes.append(f'<div class="ev-note e{i}"><span class="ev-k">Pantalla {i}, {sec}</span><span class="ev-tag">{kind}</span><p>{text}</p><i class="sk w90"></i><i class="sk w60"></i></div>')
         dots.append(f'<span class="e{i}"></span>')
     return ('<figure class="eval" aria-label="Recreación animada de la evaluación pantalla a pantalla">'
             '<div class="eval-stage"><div class="phone" aria-hidden="true">' + "".join(screens) + '</div>'
@@ -444,7 +444,7 @@ def ong_demo():
     mob = ('<div class="ex-mob"><span class="ex-mbar"></span><span class="ex-hero"></span><span class="ex-band"></span><span class="ex-band"></span>'
            '<span class="ex-band"></span><span class="ex-sticky"></span></div>')
     evalx = ('<figure class="eval ex" aria-label="Recreación animada de la evaluación experta de la home">'
-             '<span class="ev-k">Evaluación experta · Home</span>'
+             '<span class="ev-k">Evaluación experta de la home</span>'
              '<div class="ex-stage" aria-hidden="true">' + desk + mob + pins + '</div>'
              '<ol class="ex-notes">' + nl + '</ol>'
              '<figcaption>Cada punto marcado en la home, en escritorio y en móvil, con su explicación. Recreación esquemática.</figcaption></figure>')
@@ -525,7 +525,7 @@ def case_page(i, c):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(c['card'])} · Gema Díez</title>
+<title>{html.escape(c['card'])} | Gema Díez</title>
 <meta name="description" content="{html.escape(c['lede'])}">
 {FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -571,7 +571,7 @@ INDEX = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gema Díez · Researcher y Service Design Strategist</title>
+<title>Gema Díez, Researcher y Service Design Strategist</title>
 <meta name="description" content="Gema Díez, Researcher y Service Design Strategist. Hago que lo fragmentado funcione como un solo servicio.">
 {FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -580,19 +580,22 @@ INDEX = f'''<!doctype html>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav('')}
 <main id="contenido">
-<section class="hero hero-big" id="inicio">
-<div class="orbits" aria-hidden="true"><span class="orbit o1"></span><span class="orbit o2"></span></div>
-<div class="inner">
-  <span class="chip chip-sky">Researcher y Service Design Strategist</span>
-  <h1 class="hero-phrases">
-    <span class="hp" style="--d:0ms">Entiendo el sistema. <span class="accent">Uno las piezas.</span></span>
-    <span class="hp" style="--d:900ms">Pienso en las personas y en el negocio.</span>
-    <span class="hp hp-3" style="--d:1800ms">Hago que lo fragmentado funcione como un solo servicio.</span>
-  </h1>
-  <p class="proof"><span class="dot" aria-hidden="true"></span><span>En 2025 y 2026, <b>todos mis clientes han vuelto a contar conmigo</b> para nuevas fases y proyectos. {WINK}</span></p>
-  <p class="proof proof-2"><span class="dot" aria-hidden="true"></span><span><b class="hand-num">9,58</b> de valoración de mi alumnado como docente.</span></p>
-  <a class="scroll-hint" href="casos.html"><span class="note">mira los casos de éxito</span><svg class="sh-right" viewBox="0 0 60 30" aria-hidden="true"><path d="M4 18 C 18 10, 34 22, 54 14"/><path d="M45 7 L55 14 L46 22"/></svg></a>
-  <figure class="hero-cut"><div class="hc-block"><a class="hc-more" href="sobre-mi.html">Más sobre mí →</a></div><img class="hc-photo" src="img/gema-recorte.webp" alt="Retrato de Gema Díez sonriendo" width="800" height="769"><span class="note hc-note" aria-hidden="true">esta soy yo{ARROW_DOWN}</span></figure>
+<section class="hero hx" id="inicio"><div class="hx-grid">
+<div class="hx-text">
+  <p class="hx-lab"><span class="sq" aria-hidden="true"></span>Researcher y Service Design Strategist</p>
+  <h1 class="hx-h1">Entiendo el sistema. <span class="accent">Uno las piezas.</span></h1>
+  <p class="hx-sub">Pienso en las personas y en el negocio. Hago que lo fragmentado funcione como un solo servicio.</p>
+  <figure class="hx-merge" aria-hidden="true"><svg viewBox="0 0 700 150" preserveAspectRatio="none" fill="none">
+    <path class="mg-in" d="M0,20 C200,20 240,75 420,75"/><path class="mg-in" d="M0,75 L420,75"/><path class="mg-in" d="M0,130 C200,130 240,75 420,75"/>
+    <path class="mg-out" d="M420,75 L700,75"/><circle class="mg-dot" cx="420" cy="75" r="9"/></svg>
+    <figcaption><span>personas, equipos y negocio</span><b>un solo servicio</b></figcaption></figure>
+  <div class="hx-proof">
+    <p><b>2025 y 2026</b><span>Todos mis clientes han vuelto a contar conmigo para nuevas fases y proyectos.</span></p>
+    <p><b>9,58</b><span>de valoración de mi alumnado como docente.</span></p>
+  </div>
+  <a class="hx-cases" href="casos.html">Mira los casos <span aria-hidden="true">→</span></a>
+</div>
+<figure class="hx-photo"><img src="{v(PHOTO)}" alt="Retrato de Gema Díez sonriendo" width="800" height="800"><a class="hx-more" href="sobre-mi.html">Más sobre mí →</a></figure>
 </div></section>
 
 <section class="band white" id="como-trabajo"><div class="inner">
@@ -700,7 +703,7 @@ IA_PAGE = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Con IA · Gema Díez</title>
+<title>Con IA | Gema Díez</title>
 <meta name="description" content="Diseño con IA de principio a fin: investigo, sintetizo, facilito y construyo.">
 {FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -728,6 +731,15 @@ PULL = {"caso-relacion": ("Segmentar por la relación.", "No por el tamaño."),
  "caso-promesa": ("Primero cambiar los anuncios.", "Después la página."),
  "caso-producto": ("No era un problema de canal.", "Era de marca.")}
 
+# 10 dic 2026: estilo C «El cruce». La decisión como bifurcación: lo que había delante, el camino descartado y el elegido.
+# Todo sale del texto de «Lo que decidí» de cada caso (nada inventado).
+FORK = {"caso-relacion": ("Una empresa que vendía productos sueltos", "Segmentar por tamaño y tipo de negocio", "Segmentar por la relación"),
+ "caso-web": ("Un menú ordenado por departamentos", "Un espacio para cada departamento", "Tres bloques: quiénes, qué y cómo"),
+ "caso-ia": ("Equipos que esperaban otra demo", "Empezar por la tecnología", "Empezar por sus tareas reales"),
+ "caso-app": ("Una app que había que probar en manos reales", "Perfilar por su situación", "Perfilar por su actitud"),
+ "caso-promesa": ("Una página con muchas visitas que casi no convertía", "Ir directa a la usabilidad", "Primero cambiar los anuncios"),
+ "caso-producto": ("Captar a gente joven", "Tratarlo como un problema de canal", "Tratarlo como un problema de marca")}
+
 def ed_step(n, title, body, kind):
     return (f'<section class="ed-st" id="{kind}"><div class="ed-in ed-grid">\n'
             f'  <h2><small>{n:02d}</small>{title}</h2>\n'
@@ -747,7 +759,15 @@ def case_page_ed(i, c):
     toc = ('<nav class="ed-toc" aria-label="En este caso"><span>en este caso</span><ol>'
            + ('<li><a href="#impacto">Impacto</a></li>' if c["slug"] in IMPACT else '') + "".join(f'<li><a href="#{STEP_KIND[t]}">{t}</a></li>' for t, _ in steps) + '</ol></nav>')
     a, b = PULL[c["slug"]]
-    pull = f'<section class="ed-pull" aria-label="La decisión en una frase"><p>{a} <span>{b}</span></p></section>'
+    ante, no, si = FORK[c["slug"]]
+    pull = ('<section class="ed-fork" aria-label="La decisión"><div class="ed-in">'
+            f'<p class="fk-from"><small>Ante</small>{ante}</p>'
+            '<div class="fk-map"><svg viewBox="0 0 800 240" preserveAspectRatio="none" fill="none" aria-hidden="true">'
+            '<path class="fk-base" d="M0,120 L260,120"/><path class="fk-no" d="M260,120 C360,120 380,30 470,30 L800,30"/>'
+            '<path class="fk-si" d="M260,120 C360,120 380,210 470,210 L800,210"/><circle class="fk-dot" cx="260" cy="120" r="12"/></svg>'
+            f'<p class="fk-n"><span class="sr-only">Descarté: </span>{no}</p>'
+            f'<p class="fk-y"><span class="sr-only">Decidí: </span>{si}</p></div>'
+            '</div></section>')
     body = ""
     if c["slug"] in IMPACT:
         head, items = IMPACT[c["slug"]]
@@ -765,7 +785,7 @@ def case_page_ed(i, c):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(c['card'])} · Gema Díez</title>
+<title>{html.escape(c['card'])} | Gema Díez</title>
 <meta name="description" content="{html.escape(c['lede'])}">
 {FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -814,7 +834,7 @@ SOBRE_PAGE = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sobre mí · Gema Díez</title>
+<title>Sobre mí | Gema Díez</title>
 <meta name="description" content="Gema Díez, Researcher y Service Design Strategist. Y fuera del trabajo: cine, música electrónica, libros, exposiciones y dos gatos.">
 {FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -835,7 +855,7 @@ open(os.path.join(OUT, "sobre-mi.html"), "w").write(SOBRE_PAGE.replace('<a href=
 
 # Página propia de casos (20 nov 2026): la sección sale de la home y «Casos» del menú lleva aquí
 CASOS_SECTION = f'''<section class="band" id="casos"><div class="inner">
-  <div class="sec-head"><span class="chip chip-sky">Casos · 2022 a 2026</span><h1 class="h2like">Qué vi, qué propuse y qué cambió</h1><p>Seis proyectos de Service Design y Research que hice en Sngular. Los cuento sin marcas, sectores ni datos de los clientes.</p></div>
+  <div class="sec-head"><span class="chip chip-sky">Casos de 2022 a 2026</span><h1 class="h2like">Qué vi, qué propuse y qué cambió</h1><p>Seis proyectos de Service Design y Research que hice en Sngular. Los cuento sin marcas, sectores ni datos de los clientes.</p></div>
   <div class="case-list">{cards}</div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".086 .961"/><feFuncG type="table" tableValues=".086 .937"/><feFuncB type="table" tableValues=".086 .894"/></feComponentTransfer></filter></svg>
 </div></section>'''
@@ -844,7 +864,7 @@ CASOS_PAGE = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Casos · Gema Díez</title>
+<title>Casos | Gema Díez</title>
 <meta name="description" content="Seis proyectos de Service Design y Research hechos en Sngular: qué vi, qué propuse y qué cambió.">
 {FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -869,7 +889,7 @@ CT_PAGE = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cómo trabajo · Gema Díez</title>
+<title>Cómo trabajo | Gema Díez</title>
 <meta name="description" content="Tres pasos para que un servicio complejo funcione: entender el sistema, unir las piezas y pensar en las personas y en el negocio.">
 {FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
