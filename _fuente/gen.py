@@ -745,6 +745,10 @@ def ed_step(n, title, body, kind):
             f'  <h2><small>{n:02d}</small>{title}</h2>\n'
             f'  <div class="ed-body ed-{kind}">{body}</div>\n</div></section>')
 
+# 10 dic 2026: Gema prefiere los casos con el estilo editorial de antes de «El cruce» (PR 16 y 17).
+# Las páginas de caso usan casos.css (copia de styles.css de antes del PR 18) y Geist. FORK queda guardado sin usar.
+CASE_FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@500&display=swap"><link rel="stylesheet" href="' + v("casos.css") + '"><script>if(\'IntersectionObserver\' in window&&!matchMedia(\'(prefers-reduced-motion: reduce)\').matches)document.documentElement.classList.add(\'anim\')</script>'
+
 def case_page_ed(i, c):
     nxt = CASES[(i + 1) % len(CASES)]
     sheet = "".join(f'<div><dt>{k.lower()}</dt><dd>{v}</dd></div>' for k, v in c["sheet"][:1] + [("Año", YEARS[c["slug"]])] + c["sheet"][1:])
@@ -759,15 +763,7 @@ def case_page_ed(i, c):
     toc = ('<nav class="ed-toc" aria-label="En este caso"><span>en este caso</span><ol>'
            + ('<li><a href="#impacto">Impacto</a></li>' if c["slug"] in IMPACT else '') + "".join(f'<li><a href="#{STEP_KIND[t]}">{t}</a></li>' for t, _ in steps) + '</ol></nav>')
     a, b = PULL[c["slug"]]
-    ante, no, si = FORK[c["slug"]]
-    pull = ('<section class="ed-fork" aria-label="La decisión"><div class="ed-in">'
-            f'<p class="fk-from"><small>Ante</small>{ante}</p>'
-            '<div class="fk-map"><svg viewBox="0 0 800 240" preserveAspectRatio="none" fill="none" aria-hidden="true">'
-            '<path class="fk-base" d="M0,120 L260,120"/><path class="fk-no" d="M260,120 C360,120 380,30 470,30 L800,30"/>'
-            '<path class="fk-si" d="M260,120 C360,120 380,210 470,210 L800,210"/><circle class="fk-dot" cx="260" cy="120" r="12"/></svg>'
-            f'<p class="fk-n"><span class="sr-only">Descarté: </span>{no}</p>'
-            f'<p class="fk-y"><span class="sr-only">Decidí: </span>{si}</p></div>'
-            '</div></section>')
+    pull = f'<section class="ed-pull" aria-label="La decisión en una frase"><p>{a} <span>{b}</span></p></section>'
     body = ""
     if c["slug"] in IMPACT:
         head, items = IMPACT[c["slug"]]
@@ -787,7 +783,7 @@ def case_page_ed(i, c):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(c['card'])} | Gema Díez</title>
 <meta name="description" content="{html.escape(c['lede'])}">
-{FONTS}
+{CASE_FONTS}
 <script data-goatcounter="https://gemadiez.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="ed-page">
@@ -826,6 +822,8 @@ _home = INDEX
 _about = _re.search(r'<section class="band" id="sobre-mi">.*?</div></section>', _home, _re.S).group(0)
 _about = _about.replace('\n      <a class="link about-more" href="sobre-mi.html">Más sobre Gema, fuera del trabajo →</a>', '')
 _about = _about.replace('<p class="lead">', '<h1 class="sr-only">Sobre mí</h1><p class="lead">', 1)
+# 10 dic 2026: foto propia para Sobre mí (pañuelo), en blanco y negro como la de la home
+_about = _about.replace(f'<img src="{v(PHOTO)}" alt="Retrato de Gema Díez sonriendo"', f'<img src="{v("img/gema-sobre.jpg")}" alt="Retrato de Gema Díez sonriendo, con un pañuelo en el pelo"', 1)
 # Plegado (19 nov 2026): visible solo la primera frase + «Leer más», el resto se despliega
 _about = _re.sub(r'(<p class="lead">.*?</p>)', r'\1\n      <button type="button" class="more-toggle" id="more-toggle" aria-expanded="true" aria-controls="about-rest about-mentor" hidden><span class="mt-t">Leer menos</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg></button>\n      <div class="about-rest" id="about-rest">', _about, count=1)
 _about = _about.replace('</ul>\n    </div>\n  </div>\n  <div class="mentor reveal">', '</ul>\n      </div>\n    </div>\n  </div>\n  <div class="mentor reveal" id="about-mentor">', 1)
