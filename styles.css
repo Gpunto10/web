@@ -1608,3 +1608,5 @@ figure.eval.is-paused *,figure.eval.is-paused *::before,figure.eval.is-paused *:
 .chat-formhead b{font-size:15px;font-weight:600}
 .chat-back{font:500 13px/1.2 var(--sans);color:#2234C4;background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.bub-acts{animation:none!important}}
+.chat-more{flex-basis:100%;margin:0 0 2px;font-size:13px;color:var(--soft)}
+.chat-sug{max-height:40%;overflow-y:auto;flex:none}

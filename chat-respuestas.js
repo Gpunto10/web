@@ -136,23 +136,61 @@ window.CHAT_RESPUESTAS = [
         'Escríbeme y te contesto por email.'],
     email: true },
 
-  { id: 'ubicacion', k: ['donde vives', 'ciudad', 'madrid', 'ubicacion', 'de donde eres', 'remoto', 'presencial', 'hibrido'],
+  { id: 'ubicacion', k: ['donde vives', 'ciudad', 'madrid', 'ubicacion', 'remoto', 'presencial', 'hibrido'],
     t: ['Estoy en Madrid. Si quieres saber algo sobre modalidad de trabajo o desplazamientos, mejor pregúntamelo por email.'],
     email: true },
 
-  { id: 'personal', k: ['hobbies', 'aficiones', 'fuera del trabajo', 'tiempo libre', 'gustos', 'gatos', 'gato', 'musica', 'cine', 'libros', 'personal'],
-    t: ['Fuera del trabajo: cine, música electrónica, libros que enganchan y la luz en los rincones. Me gusta ir a exposiciones y las buenas charlas.',
-        'Y hablar de gatos, claro, como Oliver y Benita.'],
-    l: [['Más sobre mí', 'sobre-mi.html']] }
+  { id: 'personal', k: ['hobbies', 'aficiones', 'fuera del trabajo', 'tiempo libre', 'gustos', 'personal', 'que te gusta', 'te gusta hacer', 'planes', 'exposiciones', 'charlas'],
+    t: ['Fuera del trabajo: cine, música electrónica, libros que enganchan y la luz en los rincones.',
+        'Me gusta estar fuera de casa, ir a exposiciones, escuchar música y las buenas charlas. Y hablar de gatos, claro.'],
+    l: [['Más sobre mí', 'sobre-mi.html']] },
+
+  { id: 'gatos', k: ['gatos', 'gato', 'gata', 'mascota', 'mascotas', 'oliver', 'benita', 'animales'],
+    t: ['¡Me encantan! Hablar de gatos es de mis temas favoritos, y en mi web salen Oliver y Benita. 🐱'],
+    l: [['Verlos en Sobre mí', 'sobre-mi.html']] },
+
+  { id: 'musica', k: ['musica', 'electronica', 'conciertos', 'festival', 'festivales', 'montana', 'montanas'],
+    t: ['Música electrónica, sobre todo. Y si es música electrónica más montañas, I’m in.'],
+    l: [['Más sobre mí', 'sobre-mi.html']] },
+
+  { id: 'cine', k: ['cine', 'peliculas', 'pelicula', 'series', 'libros', 'libro', 'leer', 'lectura'],
+    t: ['Me gusta el cine y los libros que enganchan. Eso sí, tiburones ni en foto.'],
+    l: [['Más sobre mí', 'sobre-mi.html']] },
+
+  { id: 'tiburones', k: ['tiburon', 'tiburones', 'miedo', 'miedos'],
+    t: ['Tiburones, ni en foto. Es uno de mis datos poco útiles.'],
+    l: [['Más datos poco útiles', 'sobre-mi.html']] },
+
+  { id: 'comida', k: ['comida', 'comer', 'desayuno', 'yogur', 'vino', 'bebida', 'cocina'],
+    t: ['Pan con yogur. Juntos, sí. Y vino naranja, por favor.'],
+    l: [['Más datos poco útiles', 'sobre-mi.html']] },
+
+  { id: 'origen', k: ['de donde eres', 'origen', 'familia', 'extremena', 'asturiana', 'asturias', 'extremadura', 'naturaleza', 'paraisos'],
+    t: ['Madre extremeña, padre asturiano. Así que sé de paraísos naturales.'],
+    l: [['Más sobre mí', 'sobre-mi.html']] },
+
+  { id: 'manias', k: ['datos curiosos', 'curiosidades', 'manias', 'secador', 'sorprendeme', 'algo curioso', 'dato curioso'],
+    t: ['Algunos datos poco útiles: soy adicta al chorro de calor del secador, siempre camino por la izquierda y tiburones, ni en foto.'],
+    l: [['Más datos poco útiles', 'sobre-mi.html']] }
 ];
 
 /* Lo que dice el chat cuando no encuentra respuesta */
 window.CHAT_NO_SE = ['Eso no lo tengo en la web, y prefiero no inventármelo.', 'Mándame un email y te respondo yo directamente.'];
 
-/* Preguntas sugeridas al abrir el chat */
+/* Cuando preguntan algo personal que no está en la web (color favorito, edad…) */
+window.CHAT_NO_SE_PERSONAL = ['¡Buena pregunta! Eso no lo cuento en la web.', 'Pregúntamelo por email, que me encantan las buenas charlas.'];
+window.CHAT_PERSONAL = ['favorit', 'te gusta', 'te gustan', 'prefieres', 'tu color', 'cuantos anos tienes', 'edad', 'pareja', 'hijos', 'signo', 'vacaciones', 'viaje', 'deporte', 'cumple'];
+
+/* Preguntas sugeridas. Las cuatro primeras salen al abrir el chat. Después de cada respuesta
+   salen tres que aún no se hayan preguntado, para poder seguir preguntando. */
 window.CHAT_SUGERENCIAS = [
-  ['¿Cómo trabajas?', 'como trabajas'],
+  ['¿Cómo trabajas?', 'como'],
   ['Tus casos', 'casos'],
   ['¿Cómo usas la IA?', 'ia'],
-  ['¿Qué decisiones has tomado?', 'decisiones']
+  ['¿Qué decisiones has tomado?', 'decisiones'],
+  ['¿Quién eres?', 'quien'],
+  ['¿Qué experiencia tienes?', 'experiencia'],
+  ['¿Cómo investigas?', 'research'],
+  ['¿Das clases?', 'docencia'],
+  ['¿Cómo te contacto?', 'contacto']
 ];
