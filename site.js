@@ -241,7 +241,7 @@
         });
       } else {
         location.href = 'mailto:' + chat.getAttribute('data-mail') + '?subject=' + encodeURIComponent('Mensaje desde tu web, de ' + name) +
-          '&body=' + encodeURIComponent(msg + '\n\n' + name + ' · ' + mail);
+          '&body=' + encodeURIComponent(msg + '\n\n' + name + ', ' + mail);
         thanks();
       }
     });
