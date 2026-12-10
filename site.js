@@ -84,7 +84,7 @@
       chat.classList.toggle('open', open);
       panel.hidden = !open;
       fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { var f = form.querySelector('textarea'); if (f && !chat.classList.contains('sent')) setTimeout(function () { f.focus(); }, 60); }
+      if (open) { var f = form.hidden ? chat.querySelector('#chat-q') : form.querySelector('textarea'); if (f) setTimeout(function () { f.focus(); }, 60); }
       else fab.focus();
     };
     fab.addEventListener('click', function () { openChat(true); });
@@ -94,6 +94,87 @@
       var p = document.createElement('p'); p.className = 'bub ' + who; p.textContent = text;
       log.appendChild(p); log.scrollTop = log.scrollHeight; return p;
     };
+    // Preguntas sobre el trabajo de Gema (10 dic 2026): responde con chat-respuestas.js y, si no sabe, ofrece escribirle por email.
+    var ask = chat.querySelector('.chat-ask'), q = chat.querySelector('#chat-q'), sug = chat.querySelector('.chat-sug');
+    var KB = window.CHAT_RESPUESTAS || [], lastQ = '';
+    var norm = function (t) {
+      return ' ' + String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim() + ' ';
+    };
+    KB.forEach(function (e) { e.nk = e.k.map(function (k) { return norm(k).trim(); }); });
+    var findAnswer = function (text) {
+      var n = norm(text), words = n.trim().split(' ').length, best = null, bestScore = 0;
+      KB.forEach(function (e) {
+        if (e.corto && words > 4) return;
+        var hits = e.nk.filter(function (k) {
+          // Palabras cortas (ia, app, web, cv…) solo cuentan enteras. Las largas valen como raíz (investig…).
+          return k.length <= 4 ? n.indexOf(' ' + k + ' ') > -1 : n.indexOf(' ' + k) > -1;
+        });
+        hits = hits.filter(function (k) { return !hits.some(function (o) { return o !== k && o.indexOf(k) > -1; }); });
+        var score = hits.reduce(function (a, k) { return a + k.length; }, 0);
+        if (score > bestScore) { best = e; bestScore = score; }
+      });
+      return bestScore >= 2 ? best : null;
+    };
+    var typing = function () {
+      var t = document.createElement('p'); t.className = 'bub them typing'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><i></i><i></i>';
+      log.appendChild(t); log.scrollTop = log.scrollHeight; return t;
+    };
+    var extras = function (links, email) {
+      if (!(links && links.length) && !email) return;
+      var d = document.createElement('div'); d.className = 'bub-acts';
+      (links || []).forEach(function (l) {
+        var a = document.createElement('a'); a.className = 'bub-link'; a.href = l[1]; a.textContent = l[0] + ' →';
+        if (/^https?:/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener'; }
+        d.appendChild(a);
+      });
+      if (email) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'bub-mail'; b.textContent = 'Escribir a Gema por email';
+        b.addEventListener('click', function () { showForm(true); });
+        d.appendChild(b);
+      }
+      log.appendChild(d); log.scrollTop = log.scrollHeight;
+    };
+    var say = function (texts, links, email) {
+      var i = 0;
+      var next = function () {
+        var t = typing();
+        setTimeout(function () {
+          t.remove(); bubble(texts[i], 'them'); i++;
+          if (i < texts.length) setTimeout(next, 250); else extras(links, email);
+        }, Math.min(1100, 450 + texts[i].length * 4));
+      };
+      next();
+    };
+    var answer = function (text, entry) {
+      sug.hidden = true;
+      bubble(text, 'me');
+      var e = entry || findAnswer(text);
+      if (e) say(e.t, e.l, e.email);
+      else { lastQ = text; say(window.CHAT_NO_SE || ['Eso no lo tengo en la web.', 'Mándame un email y te respondo yo directamente.'], null, true); }
+    };
+    var showForm = function (on) {
+      form.hidden = !on; ask.hidden = on;
+      if (on) {
+        chat.classList.remove('sent');
+        var btn = form.querySelector('.chat-send'); btn.disabled = false; btn.textContent = 'Enviar';
+        if (lastQ && !form.message.value) form.message.value = lastQ;
+        setTimeout(function () { (form.message.value ? form.name : form.message).focus(); }, 60);
+      } else q.focus();
+    };
+    chat.querySelector('.chat-back').addEventListener('click', function () { showForm(false); });
+    (window.CHAT_SUGERENCIAS || []).forEach(function (sg) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chat-chip'; b.textContent = sg[0];
+      b.addEventListener('click', function () {
+        var e = KB.filter(function (x) { return x.id === sg[1]; })[0];
+        answer(sg[0], e);
+      });
+      sug.appendChild(b);
+    });
+    ask.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = q.value.trim(); if (!text) { q.focus(); return; }
+      q.value = ''; answer(text);
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.message.value.trim(), name = form.name.value.trim(), mail = form.email.value.trim();
@@ -127,6 +208,7 @@
             setTimeout(function () {
               t2.remove();
               bubble('Leo cada mensaje yo misma, con calma. Te contesto por email muy pronto y vemos cómo te puedo echar una mano.', 'them');
+              form.reset(); lastQ = ''; form.hidden = true; ask.hidden = false;
             }, 1300);
           }, 700);
         }, 1200);
