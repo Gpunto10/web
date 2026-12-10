@@ -824,8 +824,8 @@ _about = _about.replace('\n      <a class="link about-more" href="sobre-mi.html"
 _about = _about.replace('<p class="lead">', '<h1 class="sr-only">Sobre mí</h1><p class="lead">', 1)
 # 10 dic 2026: foto propia para Sobre mí (pañuelo), en blanco y negro como la de la home
 _about = _about.replace(f'<img src="{v(PHOTO)}" alt="Retrato de Gema Díez sonriendo"', f'<img src="{v("img/gema-sobre.jpg")}" alt="Retrato de Gema Díez sonriendo, con un pañuelo en el pelo"', 1)
-# Plegado (19 nov 2026): visible solo la primera frase + «Leer más», el resto se despliega
-_about = _re.sub(r'(<p class="lead">.*?</p>)', r'\1\n      <button type="button" class="more-toggle" id="more-toggle" aria-expanded="true" aria-controls="about-rest about-mentor" hidden><span class="mt-t">Leer menos</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg></button>\n      <div class="about-rest" id="about-rest">', _about, count=1)
+# 10 dic 2026: sin botón «Leer más/menos» (Gema quiere la bio siempre desplegada, se veía aunque no hacía nada)
+_about = _re.sub(r'(<p class="lead">.*?</p>)', r'\1\n      <div class="about-rest" id="about-rest">', _about, count=1)
 _about = _about.replace('</ul>\n    </div>\n  </div>\n  <div class="mentor reveal">', '</ul>\n      </div>\n    </div>\n  </div>\n  <div class="mentor reveal" id="about-mentor">', 1)
 SOBRE_PAGE = f'''<!doctype html>
 <html lang="es">
