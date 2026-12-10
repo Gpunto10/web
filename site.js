@@ -140,7 +140,7 @@
         var t = typing();
         setTimeout(function () {
           t.remove(); bubble(texts[i], 'them'); i++;
-          if (i < texts.length) setTimeout(next, 250); else extras(links, email);
+          if (i < texts.length) setTimeout(next, 250); else { extras(links, email); renderSug(false); }
         }, Math.min(1100, 450 + texts[i].length * 4));
       };
       next();
@@ -149,7 +149,9 @@
       sug.hidden = true;
       bubble(text, 'me');
       var e = entry || findAnswer(text);
+      if (e) asked[e.id] = true;
       if (e) say(e.t, e.l, e.email);
+      else if ((window.CHAT_PERSONAL || []).some(function (k) { return norm(text).indexOf(' ' + norm(k).trim()) > -1; })) { lastQ = text; say(window.CHAT_NO_SE_PERSONAL, null, true); }
       else { lastQ = text; say(window.CHAT_NO_SE || ['Eso no lo tengo en la web.', 'Mándame un email y te respondo yo directamente.'], null, true); }
     };
     var showForm = function (on) {
@@ -162,14 +164,27 @@
       } else q.focus();
     };
     chat.querySelector('.chat-back').addEventListener('click', function () { showForm(false); });
-    (window.CHAT_SUGERENCIAS || []).forEach(function (sg) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'chat-chip'; b.textContent = sg[0];
-      b.addEventListener('click', function () {
-        var e = KB.filter(function (x) { return x.id === sg[1]; })[0];
-        answer(sg[0], e);
+    // Sugerencias: al abrir salen cuatro. Tras cada respuesta salen otras tres que aún no se han preguntado,
+    // para que se pueda seguir preguntando por otras cosas (10 dic 2026).
+    var asked = {}, SUG = window.CHAT_SUGERENCIAS || [];
+    var renderSug = function (first) {
+      sug.innerHTML = '';
+      var pool = SUG.filter(function (sg) { return !asked[sg[1]]; }).slice(0, first ? 4 : 3);
+      var p = document.createElement('p'); p.className = 'chat-more';
+      p.textContent = first ? '' : (pool.length ? '¿Quieres saber algo más? Elige o escribe tu pregunta.' : '¿Algo más? Escribe tu pregunta abajo.');
+      if (!first) sug.appendChild(p);
+      pool.forEach(function (sg) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'chat-chip'; b.textContent = sg[0];
+        b.addEventListener('click', function () {
+          var e = KB.filter(function (x) { return x.id === sg[1]; })[0];
+          answer(sg[0], e);
+        });
+        sug.appendChild(b);
       });
-      sug.appendChild(b);
-    });
+      sug.hidden = false;
+      log.scrollTop = log.scrollHeight;
+    };
+    renderSug(true);
     ask.addEventListener('submit', function (e) {
       e.preventDefault();
       var text = q.value.trim(); if (!text) { q.focus(); return; }
