@@ -15,6 +15,8 @@ Web personal (portfolio) publicada con GitHub Pages.
 - `anterior/v-2026-11-19-antes-asterisco/`: la web antes del asterisco en los campos obligatorios del chat (19 nov 2026).
 - `anterior/v-2026-11-19-antes-indice/`: la web antes del índice de los casos, del «Saltar al contenido» de ia.html y de los botones flotantes que se apartan en móvil (19 nov 2026).
 - `anterior/v-2026-12-10-antes-chat-respuestas/`: la web antes de que el chat respondiera preguntas sobre el trabajo de Gema (10 dic 2026).
+- Las páginas de caso usan `casos.css` (estilo editorial de antes de «El cruce», a petición de Gema).
+- `anterior/v-2026-12-10-casos-cruce/`: los casos con el estilo «El cruce» (negro y bifurcación), 10 dic 2026.
 - `anterior/v-2026-12-10-antes-estilo-cruce/`: la web antes del estilo C «El cruce» (Geist, subrayador y hero con bloque cobalto), 10 dic 2026.
 - `anterior/v-2026-12-10-chat-primera-version/`: primera versión del chat que responde, antes de las sugerencias para seguir preguntando y las respuestas personales (10 dic 2026).
 
